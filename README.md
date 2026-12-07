@@ -14,7 +14,7 @@ Validar as regras de negócio da API: cadastro e validação de usuários, auten
 | `serverest.postman_environment.json` | Ambiente com a URL base |
 | `casos-de-teste.md` | Casos de teste com resultado da execução |
 | `bug-reports.md` | Defeito encontrado, com passos para reproduzir |
-| `relatorio/` | Saída da execução no Newman (texto e JSON) |
+| `relatorio/` | Saída da execução no Newman |
 
 ## Resumo da execução
 
