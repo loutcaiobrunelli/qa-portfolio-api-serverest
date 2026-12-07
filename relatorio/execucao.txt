@@ -1,0 +1,233 @@
+newman
+
+QA Portfolio - API ServeRest
+
+□ 01 - Usuários
+└ CT01 - Cadastrar usuário administrador válido
+  POST https://serverest.dev/usuarios [201 Created, 743B, 382ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 201
+  √  message: Cadastro realizado com sucesso
+  √  Retorna _id do usuário
+
+└ CT02 - Cadastrar usuário com e-mail já utilizado
+  POST https://serverest.dev/usuarios [400 Bad Request, 718B, 160ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 400
+  √  message: Este email já está sendo usado
+
+└ CT03 - Cadastrar usuário sem e-mail
+  POST https://serverest.dev/usuarios [400 Bad Request, 701B, 167ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 400
+  √  email: email é obrigatório
+
+└ CT04 - Cadastrar usuário com e-mail em formato inválido
+  POST https://serverest.dev/usuarios [400 Bad Request, 711B, 163ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 400
+  √  email: email deve ser um email válido
+
+└ CT05 - Cadastrar usuário com nome e senha em branco
+  POST https://serverest.dev/usuarios [400 Bad Request, 764B, 166ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 400
+  √  nome: nome não pode ficar em branco
+  √  password: password não pode ficar em branco
+
+└ CT06 - Cadastrar usuário comum (não administrador)
+  POST https://serverest.dev/usuarios [201 Created, 739B, 163ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 201
+
+└ CT07 - Buscar usuário por ID
+  GET https://serverest.dev/usuarios/JhVlfmRqH06OyOPF [200 OK, 830B, 165ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 200
+  √  Dados do usuário conferem
+
+└ CT08 - Buscar usuário com ID inexistente
+  GET https://serverest.dev/usuarios/0000000000000000 [400 Bad Request, 709B, 164ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 400
+  √  message: Usuário não encontrado
+
+└ CT09 - Cadastrar usuário com senha de 1 caractere (exploratório)
+  POST https://serverest.dev/usuarios [201 Created, 739B, 167ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  1. Senha muito curta deveria ser recusada (400)
+
+□ 02 - Login
+└ CT10 - Login com administrador válido
+  POST https://serverest.dev/login [200 OK, 949B, 164ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 200
+  √  message: Login realizado com sucesso
+  √  Retorna token Bearer
+
+└ CT11 - Login com senha incorreta
+  POST https://serverest.dev/login [401 Unauthorized, 714B, 163ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 401
+  √  message: Email e/ou senha inválidos
+  √  Não retorna token
+
+└ CT12 - Login com usuário comum
+  POST https://serverest.dev/login [200 OK, 952B, 167ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 200
+
+□ 03 - Produtos
+└ CT13 - Cadastrar produto sem token
+  POST https://serverest.dev/produtos [401 Unauthorized, 804B, 166ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 401
+  √  message: Token de acesso ausente, inválido, expirado ou usuário do token não existe mais
+
+└ CT14 - Cadastrar produto com usuário comum
+  POST https://serverest.dev/produtos [403 Forbidden, 749B, 164ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 403
+  √  message: Rota exclusiva para administradores
+
+└ CT15 - Cadastrar produto com administrador
+  POST https://serverest.dev/produtos [201 Created, 760B, 168ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 201
+  √  message: Cadastro realizado com sucesso
+
+└ CT16 - Cadastrar produto com nome duplicado
+  POST https://serverest.dev/produtos [400 Bad Request, 739B, 166ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 400
+  √  message: Já existe produto com esse nome
+
+└ CT17 - Cadastrar produto com preço negativo
+  POST https://serverest.dev/produtos [400 Bad Request, 735B, 164ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Preço negativo é recusado (400)
+
+└ CT18 - Buscar produto por ID
+  GET https://serverest.dev/produtos/R1xdiH9fLq6SIHPm [200 OK, 791B, 166ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 200
+  √  Estoque inicial é 10
+
+□ 04 - Carrinho
+└ CT19 - Criar carrinho com 3 unidades
+  POST https://serverest.dev/carrinhos [201 Created, 920B, 173ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 201
+  √  message: Cadastro realizado com sucesso
+
+└ CT20 - Estoque reduzido após criar carrinho
+  GET https://serverest.dev/produtos/R1xdiH9fLq6SIHPm [200 OK, 790B, 164ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 200
+  √  Estoque caiu de 10 para 7
+
+└ CT21 - Criar segundo carrinho para o mesmo usuário
+  POST https://serverest.dev/carrinhos [400 Bad Request, 927B, 165ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 400
+  √  message: Não é permitido ter mais de 1 carrinho
+
+└ CT22 - Excluir produto que está em carrinho
+  DELETE https://serverest.dev/produtos/R1xdiH9fLq6SIHPm [400 Bad Request, 822B, 164ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 400
+  √  message: Não é permitido excluir produto que faz parte de carrinho
+
+└ CT23 - Cancelar compra
+  DELETE https://serverest.dev/carrinhos/cancelar-compra [200 OK, 736B, 163ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 200
+  √  Mensagem informa reabastecimento do estoque
+
+└ CT24 - Estoque volta ao original após cancelar
+  GET https://serverest.dev/produtos/R1xdiH9fLq6SIHPm [200 OK, 791B, 164ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 200
+  √  Estoque voltou para 10
+
+□ 05 - Limpeza dos dados
+└ Excluir produto de teste
+  DELETE https://serverest.dev/produtos/R1xdiH9fLq6SIHPm [200 OK, 724B, 169ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 200
+
+└ Excluir produto com preço negativo (se criado)
+  DELETE https://serverest.dev/produtos/0000000000000000 [200 OK, 719B, 168ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Limpeza executada
+
+└ Excluir usuário comum
+  DELETE https://serverest.dev/usuarios/jf3e4NGafNUGteCR [200 OK, 703B, 168ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 200
+
+└ Excluir usuário de senha fraca (se criado)
+  DELETE https://serverest.dev/usuarios/H1XuIAzLxEKYzDN5 [200 OK, 703B, 163ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Limpeza executada
+
+└ Excluir usuário administrador
+  DELETE https://serverest.dev/usuarios/JhVlfmRqH06OyOPF [200 OK, 703B, 165ms]
+  √  Tempo de resposta abaixo de 2s
+  √  Resposta em JSON
+  √  Status code é 200
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                 29 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                 58 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                111 │                  1 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 7.6s                                          │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 2.73kB (approx)                              │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 172ms [min: 160ms, max: 382ms, s.d.: 39ms] │
+└───────────────────────────────────────────────────────────────────┘
+
+  #  failure         detail                                                                                    
+                                                                                                               
+ 1.  AssertionError  Senha muito curta deveria ser recusada (400)                                              
+                     expected response to have status code 400 but got 201                                     
+                     at assertion:0 in test-script                                                             
+                     inside "01 - Usuários / CT09 - Cadastrar usuário com senha de 1 caractere (exploratório)" 
