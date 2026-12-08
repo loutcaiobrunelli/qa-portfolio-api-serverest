@@ -1,0 +1,37 @@
+name: Testes de API
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 11 * * 1'
+  workflow_dispatch:
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar Newman
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Rodar collection
+        run: |
+          mkdir -p relatorio
+          newman run serverest.postman_collection.json \
+            -e serverest.postman_environment.json \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export relatorio/relatorio.html \
+            --suppress-exit-code
+
+      - name: Salvar relatório
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-newman
+          path: relatorio/relatorio.html
