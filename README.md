@@ -1,5 +1,7 @@
 # QA Portfolio – Testes de API (ServeRest)
 
+[![Testes de API](https://github.com/loutcaiobrunelli/qa-portfolio-api-serverest/actions/workflows/api-tests.yml/badge.svg)](https://github.com/loutcaiobrunelli/qa-portfolio-api-serverest/actions/workflows/api-tests.yml)
+
 Testes de API REST com **Postman** e **Newman** na [ServeRest](https://serverest.dev), API pública feita para prática de testes. Ela simula uma loja virtual com usuários, login, produtos e carrinho.
 
 ## Objetivo
@@ -15,6 +17,7 @@ Validar as regras de negócio da API: cadastro e validação de usuários, auten
 | `casos-de-teste.md` | Casos de teste com resultado da execução |
 | `bug-reports.md` | Defeito encontrado, com passos para reproduzir |
 | `relatorio/` | Saída da execução no Newman |
+| `.github/workflows/api-tests.yml` | Pipeline que roda os testes no GitHub Actions |
 
 ## Resumo da execução
 
@@ -44,6 +47,12 @@ Validar as regras de negócio da API: cadastro e validação de usuários, auten
 npx newman run serverest.postman_collection.json -e serverest.postman_environment.json
 ```
 
+## Integração contínua (GitHub Actions)
+
+A collection roda sozinha no GitHub Actions a cada push na `main`, toda segunda-feira às 8h e também sob demanda (botão "Run workflow" na aba Actions). Cada execução gera um relatório HTML do Newman, que fica disponível para download na página da execução.
+
+O CT09 falha de propósito, porque é o bug documentado. Por isso a execução não é marcada como quebrada por ele: o resultado de cada teste aparece no log e no relatório.
+
 ## Técnicas usadas
 
 - Teste funcional de API (caixa preta)
@@ -53,7 +62,6 @@ npx newman run serverest.postman_collection.json -e serverest.postman_environmen
 
 ## Próximos passos
 
-- Rodar a collection automaticamente com GitHub Actions
 - Automação de interface (Cypress) no projeto [Swag Labs](https://github.com/loutcaiobrunelli/qa-portfolio-swaglabs)
 
 Autor: Caio Marcelo Brunelli da Silva – [LinkedIn](https://www.linkedin.com/in/caiobrunelli)
